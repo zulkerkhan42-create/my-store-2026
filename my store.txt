@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My E-Commerce Store</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background: white;
+      padding: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .product {
+      background: white;
+      width: 300px;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      position: relative;
+    }
+
+    .sale-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: red;
+      color: white;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+      display: none;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      background: black;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 5px;
+    }
+
+    button:disabled {
+      background: gray;
+      cursor: not-allowed;
+    }
+
+    .stock {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .out {
+      color: red;
+    }
+
+    .low {
+      color: orange;
+    }
+  </style>
+</head>
+<body>
+
+<header>My Online Store</header>
+
+<div class="product">
+  <div class="sale-tag" id="saleTag">SALE</div>
+  <img src="https://via.placeholder.com/300" alt="Product Image">
+  <h3>Sample Product</h3>
+  <p>₹999</p>
+  <div class="stock" id="stockText"></div>
+  <button id="cartBtn" onclick="addToCart()">Add to Cart</button>
+</div>
+
+<script>
+  let stock = 5;      // Change stock number here
+  let sale = true;    // true = show sale tag
+
+  const stockText = document.getElementById("stockText");
+  const cartBtn = document.getElementById("cartBtn");
+  const saleTag = document.getElementById("saleTag");
+
+  if (sale) {
+    saleTag.style.display = "block";
+  }
+
+  function updateStock() {
+    if (stock <= 0) {
+      stockText.innerHTML = "Out of Stock";
+      stockText.className = "stock out";
+      cartBtn.disabled = true;
+    } else if (stock <= 3) {
+      stockText.innerHTML = "Only " + stock + " left!";
+      stockText.className = "stock low";
+    } else {
+      stockText.innerHTML = stock + " in stock";
+      stockText.className = "stock";
+    }
+  }
+
+  function addToCart() {
+    if (stock > 0) {
+      stock--;
+      updateStock();
+      alert("Product added to cart!");
+    }
+  }
+
+  updateStock();
+</script>
+
+</body>
+</html>
